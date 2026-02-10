@@ -18,7 +18,7 @@ This repository provides a Docker-based setup for [n8n](https://n8n.io/) with au
 
 1.  **Clone the repository:**
     ```bash
-    git clone https://github.com/YOUR_USERNAME/docker-n8n.git
+    git clone https://github.com/apeckdev/docker-n8n.git
     cd docker-n8n
     ```
 
