@@ -1,0 +1,18 @@
+# n8n Data
+.n8n/
+n8n_data/
+
+# Logs
+*.log
+n8n_logs.txt
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Editor Files
+.vscode/
+.idea/
+
+# Environment Variables (if any)
+.env

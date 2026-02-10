@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  n8n:
+    build: .
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_SECURE_COOKIE=false
+      - GENERIC_TIMEZONE=America/Los_Angeles
+      - TZ=America/Los_Angeles
+      # CRITICAL: Allow Code node to import 'child_process' to run shell commands
+      - NODE_FUNCTION_ALLOW_BUILTIN=*
+      - NODE_FUNCTION_ALLOW_EXTERNAL=*
+    volumes:
+      - n8n_data:/home/node/.n8n
+      # CRITICAL: Give n8n access to the host's Docker Daemon
+      - //var/run/docker.sock:/var/run/docker.sock
+      # Mount the local workflows directory to the container for auto-import
+      - ./workflows:/data/workflows
+    # Run as root to create files and access the docker socket easily
+    user: root
+    restart: unless-stopped
+
+volumes:
+  n8n_data:
